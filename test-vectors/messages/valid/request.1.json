@@ -1,0 +1,7 @@
+{
+ "op": "hello",
+ "v": 1,
+ "host": {
+  "name": "example"
+ }
+}

@@ -1,0 +1,758 @@
+{
+ "_about": "A deterministic dialogue for the catalog in catalog.fixture.json. Replies are matched as subsets (extra keys allowed). Matchers in a reply: {\"$any\":true}, {\"$type\":...}, {\"$regex\":...}, {\"$contains\":[...]}, {\"$absent\":true}, {\"$capture\":\"name\"} (stores the actual value) and {\"$ref\":\"name\"} (must equal a stored value). In a request, {\"$ref\":\"name\"} is replaced by the stored value and {\"$repeat\":[\"s\",n,\"tail\"]} by s repeated n times plus tail. Cursors are opaque: the dialogue only passes back what the plugin returned. Run it with tools/vectors.py replay <your command>. CC0.",
+ "steps": [
+  {
+   "name": "hello: relay 1, level, ops, limits, counts",
+   "request": {
+    "op": "hello",
+    "v": 1
+   },
+   "reply": {
+    "ok": true,
+    "relay": 1,
+    "plugin": {
+     "name": "Vector Test",
+     "id": "com.presetrelay.vectors"
+    },
+    "access": "audition",
+    "ops": {
+     "$contains": [
+      "hello",
+      "list",
+      "get",
+      "collections",
+      "collection",
+      "load",
+      "current",
+      "entitled",
+      "events"
+     ]
+    },
+    "revision": {
+     "$capture": "rev"
+    },
+    "building": {
+     "$absent": true
+    },
+    "counts": {
+     "presets": 5
+    },
+    "limits": {
+     "loadsPerMinute": 3
+    }
+   }
+  },
+  {
+   "name": "hello ignores unknown keys and a higher v",
+   "request": {
+    "op": "hello",
+    "v": 99,
+    "zzz": 1
+   },
+   "reply": {
+    "ok": true,
+    "relay": 1,
+    "revision": {
+     "$ref": "rev"
+    }
+   }
+  },
+  {
+   "name": "list page 1 (limit 2); revision equals hello's",
+   "request": {
+    "op": "list",
+    "limit": 2
+   },
+   "reply": {
+    "ok": true,
+    "presets": [
+     {
+      "id": "factory/test/1",
+      "name": "Test Preset 1"
+     },
+     {
+      "id": "factory/test/2",
+      "name": "Test Preset 2"
+     }
+    ],
+    "next": {
+     "$capture": "c1"
+    },
+    "revision": {
+     "$ref": "rev"
+    }
+   }
+  },
+  {
+   "name": "list page 2 (cursor returned by page 1)",
+   "request": {
+    "op": "list",
+    "limit": 2,
+    "cursor": {
+     "$ref": "c1"
+    }
+   },
+   "reply": {
+    "ok": true,
+    "presets": [
+     {
+      "id": "factory/test/3"
+     },
+     {
+      "id": "factory/test/4"
+     }
+    ],
+    "next": {
+     "$capture": "c2"
+    },
+    "revision": {
+     "$ref": "rev"
+    }
+   }
+  },
+  {
+   "name": "list last page has no next",
+   "request": {
+    "op": "list",
+    "limit": 2,
+    "cursor": {
+     "$ref": "c2"
+    }
+   },
+   "reply": {
+    "ok": true,
+    "presets": [
+     {
+      "id": "factory/test/5",
+      "rights": {
+       "level": "restricted",
+       "pack": "demo"
+      }
+     }
+    ],
+    "next": {
+     "$absent": true
+    },
+    "revision": {
+     "$ref": "rev"
+    }
+   }
+  },
+  {
+   "name": "list without limit returns everything within pageMax",
+   "request": {
+    "op": "list"
+   },
+   "reply": {
+    "ok": true,
+    "presets": [
+     {
+      "id": "factory/test/1"
+     },
+     {
+      "id": "factory/test/2"
+     },
+     {
+      "id": "factory/test/3"
+     },
+     {
+      "id": "factory/test/4"
+     },
+     {
+      "id": "factory/test/5"
+     }
+    ],
+    "next": {
+     "$absent": true
+    },
+    "revision": {
+     "$ref": "rev"
+    }
+   }
+  },
+  {
+   "name": "list fields is a hint: id and name are always kept",
+   "request": {
+    "op": "list",
+    "limit": 1,
+    "fields": [
+     "id"
+    ]
+   },
+   "reply": {
+    "ok": true,
+    "presets": [
+     {
+      "id": "factory/test/1",
+      "name": "Test Preset 1"
+     }
+    ],
+    "next": {
+     "$capture": "c3"
+    }
+   }
+  },
+  {
+   "name": "a cursor from a request with another limit is still valid",
+   "request": {
+    "op": "list",
+    "limit": 1,
+    "cursor": {
+     "$ref": "c3"
+    }
+   },
+   "reply": {
+    "ok": true,
+    "presets": [
+     {
+      "id": "factory/test/2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "list limit 0 is bad_request",
+   "request": {
+    "op": "list",
+    "limit": 0
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "list limit that is not an integer is bad_request",
+   "request": {
+    "op": "list",
+    "limit": "2"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "list cursor the plugin did not issue is bad_request",
+   "request": {
+    "op": "list",
+    "cursor": "garbage"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "get returns the record; an unknown request key is ignored",
+   "request": {
+    "op": "get",
+    "id": "factory/test/2",
+    "zzz": 1
+   },
+   "reply": {
+    "ok": true,
+    "preset": {
+     "id": "factory/test/2",
+     "name": "Test Preset 2",
+     "categories": [
+      [
+       "Test",
+       "Even"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "get of an unknown id is not_found",
+   "request": {
+    "op": "get",
+    "id": "no/such/id"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "not_found"
+    }
+   }
+  },
+  {
+   "name": "get of an id over 512 bytes is bad_request",
+   "request": {
+    "op": "get",
+    "id": {
+     "$repeat": [
+      "é",
+      256,
+      "a"
+     ]
+    }
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "get of an id with NUL is bad_request",
+   "request": {
+    "op": "get",
+    "id": "a\u0000b"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "get without id is bad_request",
+   "request": {
+    "op": "get"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "a request without an op is bad_request",
+   "request": {},
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "a request whose op is not a string is bad_request",
+   "request": {
+    "op": 5
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "an unknown op is unsupported",
+   "request": {
+    "op": "zzz-not-an-op"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "unsupported"
+    }
+   }
+  },
+  {
+   "name": "a vendor op the plugin does not know is unsupported",
+   "request": {
+    "op": "vendor.x.y"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "unsupported"
+    }
+   }
+  },
+  {
+   "name": "an op above the level is unsupported",
+   "request": {
+    "op": "exportState",
+    "id": "factory/test/1"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "unsupported"
+    }
+   }
+  },
+  {
+   "name": "params above the level is unsupported",
+   "request": {
+    "op": "params"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "unsupported"
+    }
+   }
+  },
+  {
+   "name": "collections replies carry no presetIds",
+   "request": {
+    "op": "collections"
+   },
+   "reply": {
+    "ok": true,
+    "collections": [
+     {
+      "id": "c1",
+      "name": "Favorites",
+      "presetIds": {
+       "$absent": true
+      }
+     }
+    ],
+    "next": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "name": "collections limit 0 is bad_request",
+   "request": {
+    "op": "collections",
+    "limit": 0
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "collection members, next at top level",
+   "request": {
+    "op": "collection",
+    "id": "c1"
+   },
+   "reply": {
+    "ok": true,
+    "collection": {
+     "id": "c1",
+     "name": "Favorites",
+     "presetIds": [
+      "factory/test/2",
+      "factory/test/5"
+     ]
+    },
+    "next": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "name": "collection of an unknown id is not_found",
+   "request": {
+    "op": "collection",
+    "id": "no/such/id"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "not_found"
+    }
+   }
+  },
+  {
+   "name": "collection cursor the plugin did not issue is bad_request",
+   "request": {
+    "op": "collection",
+    "id": "c1",
+    "cursor": "garbage"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "current before any load has no id",
+   "request": {
+    "op": "current"
+   },
+   "reply": {
+    "ok": true,
+    "id": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "name": "events: the first call has no events and a cursor",
+   "request": {
+    "op": "events"
+   },
+   "reply": {
+    "ok": true,
+    "events": [],
+    "next": {
+     "$capture": "e1"
+    }
+   }
+  },
+  {
+   "name": "events: the returned cursor works",
+   "request": {
+    "op": "events",
+    "since": {
+     "$ref": "e1"
+    }
+   },
+   "reply": {
+    "ok": true,
+    "events": [],
+    "next": {
+     "$type": "string"
+    }
+   }
+  },
+  {
+   "name": "events: a cursor the plugin did not issue gives catalogChanged and a current cursor",
+   "request": {
+    "op": "events",
+    "since": "garbage"
+   },
+   "reply": {
+    "ok": true,
+    "events": [
+     {
+      "type": "catalogChanged",
+      "revision": {
+       "$ref": "rev"
+      }
+     }
+    ],
+    "next": {
+     "$capture": "e2"
+    }
+   }
+  },
+  {
+   "name": "events: the replacement cursor works",
+   "request": {
+    "op": "events",
+    "since": {
+     "$ref": "e2"
+    }
+   },
+   "reply": {
+    "ok": true,
+    "events": []
+   }
+  },
+  {
+   "name": "entitled with neither packs nor ids is bad_request",
+   "request": {
+    "op": "entitled"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "entitled answers ids from local state",
+   "request": {
+    "op": "entitled",
+    "ids": [
+     "factory/test/5",
+     "factory/test/1"
+    ]
+   },
+   "reply": {
+    "ok": true,
+    "entitled": {
+     "factory/test/5": "not_owned",
+     "factory/test/1": "owned"
+    }
+   }
+  },
+  {
+   "name": "entitled answers packs",
+   "request": {
+    "op": "entitled",
+    "packs": [
+     "demo"
+    ]
+   },
+   "reply": {
+    "ok": true,
+    "entitled": {
+     "demo": "not_owned"
+    }
+   }
+  },
+  {
+   "name": "load without id is bad_request and uses no allowance",
+   "request": {
+    "op": "load"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "load of an id with NUL is bad_request and uses no allowance",
+   "request": {
+    "op": "load",
+    "id": "a\u0000b"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "load of an unknown id is not_found and uses no allowance",
+   "request": {
+    "op": "load",
+    "id": "no/such/id"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "not_found"
+    }
+   }
+  },
+  {
+   "name": "load a free preset",
+   "request": {
+    "op": "load",
+    "id": "factory/test/3"
+   },
+   "reply": {
+    "ok": true
+   }
+  },
+  {
+   "name": "current agrees and has no rights",
+   "request": {
+    "op": "current"
+   },
+   "reply": {
+    "ok": true,
+    "id": "factory/test/3",
+    "modified": false,
+    "rights": {
+     "$absent": true
+    }
+   }
+  },
+  {
+   "name": "load a restricted preset",
+   "request": {
+    "op": "load",
+    "id": "factory/test/5"
+   },
+   "reply": {
+    "ok": true
+   }
+  },
+  {
+   "name": "current reports the restricted rights (spec 7.1)",
+   "request": {
+    "op": "current"
+   },
+   "reply": {
+    "ok": true,
+    "id": "factory/test/5",
+    "rights": {
+     "level": "restricted",
+     "pack": "demo"
+    }
+   }
+  },
+  {
+   "name": "third load of the minute is allowed",
+   "request": {
+    "op": "load",
+    "id": "factory/test/1"
+   },
+   "reply": {
+    "ok": true
+   }
+  },
+  {
+   "name": "fourth load is rate_limited with retryAfterMs",
+   "request": {
+    "op": "load",
+    "id": "factory/test/2"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "rate_limited",
+     "retryAfterMs": {
+      "$type": "integer"
+     }
+    }
+   }
+  },
+  {
+   "name": "while limited, an unknown id is still not_found (checked before the throttle)",
+   "request": {
+    "op": "load",
+    "id": "no/such/id"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "not_found"
+    }
+   }
+  },
+  {
+   "name": "while limited, a load without id is still bad_request",
+   "request": {
+    "op": "load"
+   },
+   "reply": {
+    "ok": false,
+    "error": {
+     "code": "bad_request"
+    }
+   }
+  },
+  {
+   "name": "while limited, list still works",
+   "request": {
+    "op": "list",
+    "limit": 1
+   },
+   "reply": {
+    "ok": true,
+    "presets": [
+     {
+      "id": "factory/test/1"
+     }
+    ],
+    "revision": {
+     "$ref": "rev"
+    }
+   }
+  }
+ ]
+}

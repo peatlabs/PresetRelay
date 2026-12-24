@@ -1,0 +1,1 @@
+{ "ok": true, "events": [ { "type": "authorizationChanged", "state": "ok" } ], "next": "4" }

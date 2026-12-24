@@ -1,0 +1,17 @@
+{
+ "ok": true,
+ "preset": {
+  "id": "bank/1",
+  "name": "Wave Sequence",
+  "available": true,
+  "state": {
+   "portability": "reference",
+   "requires": [
+    {
+     "kind": "hardware",
+     "name": "Controller keyboard"
+    }
+   ]
+  }
+ }
+}

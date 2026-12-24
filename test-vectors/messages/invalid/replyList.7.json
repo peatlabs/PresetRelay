@@ -1,0 +1,10 @@
+{
+ "ok": true,
+ "presets": [
+  {
+   "id": "a\u0000b",
+   "name": "NUL in the id"
+  }
+ ],
+ "revision": "1"
+}

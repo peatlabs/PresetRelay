@@ -1,0 +1,10 @@
+{
+ "ok": true,
+ "events": [
+  {
+   "type": "catalogChanged",
+   "revision": "r2"
+  }
+ ],
+ "next": "6"
+}

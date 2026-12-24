@@ -1,0 +1,1000 @@
+{
+ "comment": "Rules the Swift and C++ hosts and helpers must agree on. Append only: add vectors, never edit or reorder. ids: Sanitizer.isValidID and the helpers' id rule. names: Sanitizer.text with the limit, then readable = the name has something to read (an unreadable name drops the record). links: Sanitizer.httpsLink. repeatedKeys: a JSON text read by the host keeps the last value of a repeated key. helperRequests: a request the C++ helper refuses with bad_request (the Swift helper receives a parsed dictionary and cannot see a repeat).",
+ "ids": [
+  {
+   "id": "a/b",
+   "ok": true,
+   "why": "plain"
+  },
+  {
+   "id": "",
+   "ok": false,
+   "why": "empty"
+  },
+  {
+   "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "ok": true,
+   "why": "512 bytes"
+  },
+  {
+   "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "ok": false,
+   "why": "513 bytes"
+  },
+  {
+   "id": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+   "ok": true,
+   "why": "512 bytes in 256 two-byte characters"
+  },
+  {
+   "id": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+   "ok": false,
+   "why": "514 bytes in 257 characters"
+  },
+  {
+   "id": "a\u0000b",
+   "ok": false,
+   "why": "NUL"
+  },
+  {
+   "id": "a\u0007b",
+   "ok": false,
+   "why": "C0 control"
+  },
+  {
+   "id": "a\tb",
+   "ok": false,
+   "why": "tab"
+  },
+  {
+   "id": "a\u007fb",
+   "ok": false,
+   "why": "DEL"
+  },
+  {
+   "id": "a\u0085b",
+   "ok": false,
+   "why": "C1 control NEL"
+  },
+  {
+   "id": "a\u009fb",
+   "ok": false,
+   "why": "C1 control"
+  },
+  {
+   "id": "a\u00a0b",
+   "ok": true,
+   "why": "no-break space is not a control character"
+  },
+  {
+   "id": "a\u2028b",
+   "ok": false,
+   "why": "line separator"
+  },
+  {
+   "id": "a\u2029b",
+   "ok": false,
+   "why": "paragraph separator"
+  },
+  {
+   "id": "a\u202eb",
+   "ok": false,
+   "why": "right-to-left override"
+  },
+  {
+   "id": "a\u2067b",
+   "ok": false,
+   "why": "right-to-left isolate"
+  },
+  {
+   "id": "a\u200eb",
+   "ok": false,
+   "why": "left-to-right mark"
+  },
+  {
+   "id": "a\u200bb",
+   "ok": false,
+   "why": "zero width space"
+  },
+  {
+   "id": "a\u200cb",
+   "ok": true,
+   "why": "zero width non-joiner is allowed"
+  },
+  {
+   "id": "a\u200db",
+   "ok": true,
+   "why": "zero width joiner is allowed"
+  },
+  {
+   "id": "a\u2060b",
+   "ok": false,
+   "why": "word joiner"
+  },
+  {
+   "id": "a\ufeffb",
+   "ok": false,
+   "why": "byte order mark"
+  },
+  {
+   "id": "a\u00adb",
+   "ok": false,
+   "why": "soft hyphen"
+  },
+  {
+   "id": "a\u034fb",
+   "ok": false,
+   "why": "combining grapheme joiner"
+  },
+  {
+   "id": "a\u3164b",
+   "ok": false,
+   "why": "Hangul filler"
+  },
+  {
+   "id": "a\u115fb",
+   "ok": false,
+   "why": "Hangul choseong filler"
+  },
+  {
+   "id": "a\uffa0b",
+   "ok": false,
+   "why": "halfwidth Hangul filler"
+  },
+  {
+   "id": "a\u2800b",
+   "ok": false,
+   "why": "braille blank"
+  },
+  {
+   "id": "a\ufffcb",
+   "ok": false,
+   "why": "object replacement character"
+  },
+  {
+   "id": "a\u180bb",
+   "ok": false,
+   "why": "Mongolian free variation selector"
+  },
+  {
+   "id": "a\udb40\udc41b",
+   "ok": false,
+   "why": "tag character"
+  },
+  {
+   "id": "a\u0600b",
+   "ok": false,
+   "why": "Arabic number sign (Cf)"
+  },
+  {
+   "id": "\ud83d\ude00",
+   "ok": true,
+   "why": "emoji"
+  },
+  {
+   "id": "\ud83c\udff3\ufe0f\u200d\ud83c\udf08",
+   "ok": true,
+   "why": "emoji sequence with variation selector and joiner"
+  },
+  {
+   "id": "caf\u00e9",
+   "ok": true,
+   "why": "accented letter"
+  },
+  {
+   "id": "\u4e2d\u6587/\u30d7\u30ea\u30bb\u30c3\u30c8",
+   "ok": true,
+   "why": "CJK"
+  }
+ ],
+ "names": [
+  {
+   "in": "Warm Pad",
+   "limit": 128,
+   "out": "Warm Pad",
+   "readable": true,
+   "why": "plain"
+  },
+  {
+   "in": "  Warm\tPad\n ",
+   "limit": 128,
+   "out": "Warm Pad",
+   "readable": true,
+   "why": "tab and line break become spaces, ends trimmed"
+  },
+  {
+   "in": "A\u0000B",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "NUL dropped"
+  },
+  {
+   "in": "A\u007fB",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "DEL dropped"
+  },
+  {
+   "in": "A\u0085B",
+   "limit": 128,
+   "out": "A B",
+   "readable": true,
+   "why": "NEL becomes a space"
+  },
+  {
+   "in": "A\u0007B",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "control dropped"
+  },
+  {
+   "in": "A\u200bB",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "zero width space dropped"
+  },
+  {
+   "in": "A\u00adB",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "soft hyphen dropped"
+  },
+  {
+   "in": "A\u2060B",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "word joiner dropped"
+  },
+  {
+   "in": "A\ufeffB",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "byte order mark dropped"
+  },
+  {
+   "in": "A\u202eB",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "bidirectional control dropped"
+  },
+  {
+   "in": "A\u2067B\u2069",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "isolates dropped"
+  },
+  {
+   "in": "A\u200cB",
+   "limit": 128,
+   "out": "A\u200cB",
+   "readable": true,
+   "why": "zero width non-joiner kept"
+  },
+  {
+   "in": "A\u200dB",
+   "limit": 128,
+   "out": "A\u200dB",
+   "readable": true,
+   "why": "zero width joiner kept"
+  },
+  {
+   "in": "\u2028A\u2029",
+   "limit": 128,
+   "out": "A",
+   "readable": true,
+   "why": "separators become spaces and are trimmed"
+  },
+  {
+   "in": "A\u2028B",
+   "limit": 128,
+   "out": "A B",
+   "readable": true,
+   "why": "line separator becomes a space"
+  },
+  {
+   "in": "A\u2800B",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "braille blank dropped"
+  },
+  {
+   "in": "A\u034fB",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "combining grapheme joiner dropped"
+  },
+  {
+   "in": "A\u180bB",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "Mongolian selector dropped"
+  },
+  {
+   "in": "A\ufffcB",
+   "limit": 128,
+   "out": "AB",
+   "readable": true,
+   "why": "object replacement dropped"
+  },
+  {
+   "in": "\u115f\u1160\u3164\uffa0",
+   "limit": 128,
+   "out": "",
+   "readable": false,
+   "why": "only fillers"
+  },
+  {
+   "in": "\u2800",
+   "limit": 128,
+   "out": "",
+   "readable": false,
+   "why": "only braille blank"
+  },
+  {
+   "in": "\u00ad",
+   "limit": 128,
+   "out": "",
+   "readable": false,
+   "why": "only soft hyphen"
+  },
+  {
+   "in": "   ",
+   "limit": 128,
+   "out": "",
+   "readable": false,
+   "why": "only spaces"
+  },
+  {
+   "in": "\u00a0A\u00a0",
+   "limit": 128,
+   "out": "A",
+   "readable": true,
+   "why": "no-break spaces trimmed"
+  },
+  {
+   "in": "\u3000A\u3000",
+   "limit": 128,
+   "out": "A",
+   "readable": true,
+   "why": "ideographic spaces trimmed"
+  },
+  {
+   "in": "e\u0301\u0301\u0301\u0301\u0301\u0301",
+   "limit": 128,
+   "out": "e\u0301\u0301\u0301\u0301",
+   "readable": true,
+   "why": "at most 4 combining marks in a row"
+  },
+  {
+   "in": "a\u0301\u0301\u0301\u0301b\u0301\u0301\u0301\u0301",
+   "limit": 128,
+   "out": "a\u0301\u0301\u0301\u0301b\u0301\u0301\u0301\u0301",
+   "readable": true,
+   "why": "a letter ends the run"
+  },
+  {
+   "in": "e\u200b\u0301\u0301\u0301\u0301\u0301",
+   "limit": 128,
+   "out": "e\u0301\u0301\u0301\u0301",
+   "readable": true,
+   "why": "a dropped invisible character does not end the run"
+  },
+  {
+   "in": "e\u0301\u200b\u0301\u0301\u0301\u0301",
+   "limit": 128,
+   "out": "e\u0301\u0301\u0301\u0301",
+   "readable": true,
+   "why": "the fifth mark after an invisible character is dropped"
+  },
+  {
+   "in": "e\u0301\t\u0301",
+   "limit": 128,
+   "out": "e\u0301 \u0301",
+   "readable": true,
+   "why": "a space ends the run"
+  },
+  {
+   "in": "\u0301\u0301",
+   "limit": 128,
+   "out": "\u0301\u0301",
+   "readable": false,
+   "why": "only combining marks"
+  },
+  {
+   "in": "\u0903",
+   "limit": 128,
+   "out": "\u0903",
+   "readable": false,
+   "why": "only a spacing mark"
+  },
+  {
+   "in": "\u200d",
+   "limit": 128,
+   "out": "\u200d",
+   "readable": false,
+   "why": "only a joiner"
+  },
+  {
+   "in": "\ue000",
+   "limit": 128,
+   "out": "\ue000",
+   "readable": false,
+   "why": "only a private use character"
+  },
+  {
+   "in": "A\ue000",
+   "limit": 128,
+   "out": "A\ue000",
+   "readable": true,
+   "why": "private use kept next to a letter"
+  },
+  {
+   "in": "\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f",
+   "limit": 128,
+   "out": "\ud83c\udff4",
+   "readable": true,
+   "why": "tag characters dropped"
+  },
+  {
+   "in": "\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   "limit": 2,
+   "out": "\ud83d\ude00\ud83d\ude00",
+   "readable": true,
+   "why": "limit counts code points"
+  },
+  {
+   "in": "e\u0301e\u0301e\u0301",
+   "limit": 3,
+   "out": "e\u0301e",
+   "readable": true,
+   "why": "limit counts code points, not characters"
+  },
+  {
+   "in": "\u2161",
+   "limit": 128,
+   "out": "\u2161",
+   "readable": true,
+   "why": "Roman numeral"
+  },
+  {
+   "in": "\u00b2",
+   "limit": 128,
+   "out": "\u00b2",
+   "readable": true,
+   "why": "superscript digit"
+  },
+  {
+   "in": "!!",
+   "limit": 128,
+   "out": "!!",
+   "readable": true,
+   "why": "punctuation"
+  },
+  {
+   "in": "\u20ac",
+   "limit": 128,
+   "out": "\u20ac",
+   "readable": true,
+   "why": "currency symbol"
+  },
+  {
+   "in": "\u0e01",
+   "limit": 128,
+   "out": "\u0e01",
+   "readable": true,
+   "why": "Thai letter"
+  },
+  {
+   "in": "\u4e2d\u6587",
+   "limit": 128,
+   "out": "\u4e2d\u6587",
+   "readable": true,
+   "why": "CJK"
+  },
+  {
+   "in": "\u0000",
+   "limit": 128,
+   "out": "",
+   "readable": false,
+   "why": "only NUL"
+  }
+ ],
+ "links": [
+  {
+   "in": "https://example.com",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://Example.COM/path?q=1#f",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://example.com:8443/x",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://example.com:65535",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://example.com:1",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://a.b.example.co.uk/%E2%9C%93",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "HTTPS://example.com",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "hTTps://example.com",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://example.com./",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://xn--bcher-kva.example/",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://example.com/a%20b",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://example.com/%zz",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://example.com/100%",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://example.com/a?b=c&d=e#f",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://sub-domain.example.org/path/to/page.html",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://example.com/%41",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "in": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "ok": true,
+   "why": "2048 bytes"
+  },
+  {
+   "in": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "ok": false,
+   "why": "2049 bytes"
+  },
+  {
+   "in": "http://example.com",
+   "ok": false,
+   "why": "http"
+  },
+  {
+   "in": "ftp://example.com",
+   "ok": false,
+   "why": "ftp"
+  },
+  {
+   "in": "https://",
+   "ok": false,
+   "why": "nothing after the scheme"
+  },
+  {
+   "in": "",
+   "ok": false,
+   "why": "empty"
+  },
+  {
+   "in": "example.com",
+   "ok": false,
+   "why": "no scheme"
+  },
+  {
+   "in": "https://localhost",
+   "ok": false,
+   "why": "localhost"
+  },
+  {
+   "in": "https://LOCALHOST/",
+   "ok": false,
+   "why": "localhost upper case"
+  },
+  {
+   "in": "https://foo.localhost",
+   "ok": false,
+   "why": "below localhost"
+  },
+  {
+   "in": "https://printer.local",
+   "ok": false,
+   "why": "mDNS name"
+  },
+  {
+   "in": "https://printer.local:8080/",
+   "ok": false,
+   "why": "mDNS name with port"
+  },
+  {
+   "in": "https://printer.local./",
+   "ok": false,
+   "why": "mDNS name with trailing dot"
+  },
+  {
+   "in": "https://nas.internal",
+   "ok": false,
+   "why": "internal name"
+  },
+  {
+   "in": "https://example.internal/x",
+   "ok": false,
+   "why": "internal name"
+  },
+  {
+   "in": "https://example.com:0",
+   "ok": false,
+   "why": "port 0"
+  },
+  {
+   "in": "https://example.com:65536",
+   "ok": false,
+   "why": "port above 65535"
+  },
+  {
+   "in": "https://example.com:99999",
+   "ok": false,
+   "why": "port above 65535"
+  },
+  {
+   "in": "https://example.com:123456",
+   "ok": false,
+   "why": "port of 6 digits"
+  },
+  {
+   "in": "https://example.com:",
+   "ok": false,
+   "why": "empty port"
+  },
+  {
+   "in": "https://example.com:80a",
+   "ok": false,
+   "why": "port with a letter"
+  },
+  {
+   "in": "https://example.com:80:90",
+   "ok": false,
+   "why": "two ports"
+  },
+  {
+   "in": "https://user@example.com",
+   "ok": false,
+   "why": "user information"
+  },
+  {
+   "in": "https://example.com@evil.com",
+   "ok": false,
+   "why": "user information"
+  },
+  {
+   "in": "https://user:pw@example.com",
+   "ok": false,
+   "why": "user information with password"
+  },
+  {
+   "in": "https://example.com/a@b",
+   "ok": true,
+   "why": "at sign in the path is fine"
+  },
+  {
+   "in": "https://127.0.0.1",
+   "ok": false,
+   "why": "IPv4"
+  },
+  {
+   "in": "https://2130706433",
+   "ok": false,
+   "why": "IPv4 as one number"
+  },
+  {
+   "in": "https://0x7f.0.0.1",
+   "ok": false,
+   "why": "IPv4 with hex"
+  },
+  {
+   "in": "https://0x7f000001",
+   "ok": false,
+   "why": "IPv4 as hex"
+  },
+  {
+   "in": "https://10.0.0.1:80/",
+   "ok": false,
+   "why": "IPv4 with port"
+  },
+  {
+   "in": "https://[::1]/",
+   "ok": false,
+   "why": "IPv6"
+  },
+  {
+   "in": "https://[2001:db8::1]:443/",
+   "ok": false,
+   "why": "IPv6 with port"
+  },
+  {
+   "in": "https://example",
+   "ok": false,
+   "why": "single label"
+  },
+  {
+   "in": "https://exa mple.com",
+   "ok": false,
+   "why": "space in host"
+  },
+  {
+   "in": "https://example.com/a b",
+   "ok": false,
+   "why": "space in path"
+  },
+  {
+   "in": "https://example.com/%00",
+   "ok": false,
+   "why": "percent-encoded NUL"
+  },
+  {
+   "in": "https://example.com/%E2%80%AE",
+   "ok": false,
+   "why": "percent-encoded right-to-left override"
+  },
+  {
+   "in": "https://example.com/%e2%80%8b",
+   "ok": false,
+   "why": "percent-encoded zero width space"
+  },
+  {
+   "in": "https://example.com/%C3%28",
+   "ok": false,
+   "why": "percent-encoded invalid UTF-8"
+  },
+  {
+   "in": "https://example.com/%0A",
+   "ok": false,
+   "why": "percent-encoded line break"
+  },
+  {
+   "in": "https://example.com/%7F",
+   "ok": false,
+   "why": "percent-encoded DEL"
+  },
+  {
+   "in": "https://example.com/\u202e",
+   "ok": false,
+   "why": "right-to-left override"
+  },
+  {
+   "in": "https://example.com/\u200b",
+   "ok": false,
+   "why": "zero width space"
+  },
+  {
+   "in": "https://example.com/\u00e9",
+   "ok": true,
+   "why": "non-ASCII path text is allowed"
+  },
+  {
+   "in": "https://\u00e9xample.com",
+   "ok": false,
+   "why": "non-ASCII host"
+  },
+  {
+   "in": "https://-bad.example.com",
+   "ok": false,
+   "why": "label starts with hyphen"
+  },
+  {
+   "in": "https://bad-.example.com",
+   "ok": false,
+   "why": "label ends with hyphen"
+  },
+  {
+   "in": "https://a..example.com",
+   "ok": false,
+   "why": "empty label"
+  },
+  {
+   "in": "https://.com",
+   "ok": false,
+   "why": "empty first label"
+  },
+  {
+   "in": "https://example.com/\\x",
+   "ok": false,
+   "why": "backslash"
+  },
+  {
+   "in": "https://example.com/{x}",
+   "ok": false,
+   "why": "brace"
+  },
+  {
+   "in": "https://example.com/<x>",
+   "ok": false,
+   "why": "angle bracket"
+  },
+  {
+   "in": "https://example.com/|",
+   "ok": false,
+   "why": "bar"
+  },
+  {
+   "in": "https://example.com/^",
+   "ok": false,
+   "why": "caret"
+  },
+  {
+   "in": "https://example.com/`",
+   "ok": false,
+   "why": "backtick"
+  },
+  {
+   "in": "https://example.com/\"",
+   "ok": false,
+   "why": "quote"
+  },
+  {
+   "in": "https://exa_mple.com",
+   "ok": false,
+   "why": "underscore in host"
+  },
+  {
+   "in": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com",
+   "ok": false,
+   "why": "label of 64 characters"
+  },
+  {
+   "in": "https://example.com\t",
+   "ok": false,
+   "why": "tab"
+  },
+  {
+   "in": " https://example.com",
+   "ok": false,
+   "why": "leading space"
+  }
+ ],
+ "repeatedKeys": [
+  {
+   "text": "{\"a\":1,\"a\":2}",
+   "path": [
+    "a"
+   ],
+   "value": 2,
+   "why": "last of two"
+  },
+  {
+   "text": "{\"a\":1,\"a\":2,\"a\":3}",
+   "path": [
+    "a"
+   ],
+   "value": 3,
+   "why": "last of three"
+  },
+  {
+   "text": "{\"a\":{\"b\":1,\"b\":2,\"c\":3}}",
+   "path": [
+    "a",
+    "b"
+   ],
+   "value": 2,
+   "why": "nested"
+  },
+  {
+   "text": "{\"a\":1,\"\\u0061\":2}",
+   "path": [
+    "a"
+   ],
+   "value": 2,
+   "why": "escaped spelling of the same key"
+  },
+  {
+   "text": "[{\"x\":1,\"x\":2}]",
+   "path": [
+    0,
+    "x"
+   ],
+   "value": 2,
+   "why": "in an array"
+  },
+  {
+   "text": "{\"a\":\"x\",\"a\":\"y\"}",
+   "path": [
+    "a"
+   ],
+   "value": "y",
+   "why": "strings"
+  },
+  {
+   "text": "{\"a\":{\"k\":1},\"a\":{\"j\":2}}",
+   "path": [
+    "a",
+    "j"
+   ],
+   "value": 2,
+   "why": "whole object replaced"
+  },
+  {
+   "text": "{\"a\":1,\"b\":9,\"a\":2}",
+   "path": [
+    "a"
+   ],
+   "value": 2,
+   "why": "not adjacent"
+  },
+  {
+   "text": "{\"a\":1,\"a\":2}",
+   "path": [
+    "b"
+   ],
+   "value": null,
+   "why": "absent key"
+  }
+ ],
+ "helperRequests": [
+  {
+   "request": "{\"op\":\"hello\",\"op\":\"hello\"}",
+   "refused": true,
+   "why": "op repeated"
+  },
+  {
+   "request": "{\"op\":\"get\",\"id\":\"a\",\"id\":\"b\"}",
+   "refused": true,
+   "why": "id repeated"
+  },
+  {
+   "request": "{\"op\":\"list\",\"limit\":1,\"limit\":2}",
+   "refused": true,
+   "why": "limit repeated"
+  },
+  {
+   "request": "{\"op\":\"hello\"}",
+   "refused": false,
+   "why": "no repeat"
+  }
+ ]
+}

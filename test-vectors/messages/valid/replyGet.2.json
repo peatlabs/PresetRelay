@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "preset": {
+  "id": "a",
+  "name": "b",
+  "controls": [
+   {
+    "source": "modwheel",
+    "target": "filter.cutoff",
+    "amount": 0.5
+   }
+  ]
+ }
+}

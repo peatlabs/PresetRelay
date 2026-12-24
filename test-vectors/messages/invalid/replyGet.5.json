@@ -1,0 +1,15 @@
+{
+ "ok": true,
+ "preset": {
+  "id": "bank/1",
+  "name": "Wave Sequence",
+  "state": {
+   "requires": [
+    {
+     "kind": "device",
+     "name": "Controller keyboard"
+    }
+   ]
+  }
+ }
+}

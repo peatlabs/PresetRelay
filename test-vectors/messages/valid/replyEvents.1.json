@@ -1,0 +1,10 @@
+{
+ "ok": true,
+ "events": [
+  {
+   "type": "loaded",
+   "id": "a"
+  }
+ ],
+ "next": "3"
+}

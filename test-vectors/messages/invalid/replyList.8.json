@@ -1,0 +1,15 @@
+{
+ "ok": true,
+ "presets": [
+  {
+   "id": "a",
+   "name": "b",
+   "rights": {
+    "level": "restricted",
+    "pack": "p",
+    "acquire": "http://example.com/unlock"
+   }
+  }
+ ],
+ "revision": "1"
+}

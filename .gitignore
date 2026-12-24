@@ -1,0 +1,17 @@
+.DS_Store
+build/
+__pycache__/
+*.pyc
+*.dSYM/
+*.o
+*.component
+*.appex
+*.clap
+dev/probe/results*.jsonl
+dev/probe/sweep.done
+dev/probe/components*.txt
+
+# SwiftPM
+.build/
+.swiftpm/
+Package.resolved

@@ -1,0 +1,9 @@
+{
+ "op": "list",
+ "v": 2,
+ "future": "ignored",
+ "fields": [
+  "id",
+  "name"
+ ]
+}

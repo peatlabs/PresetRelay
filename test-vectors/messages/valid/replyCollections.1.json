@@ -1,0 +1,15 @@
+{
+ "ok": true,
+ "collections": [
+  {
+   "id": "c1",
+   "name": "Favorites",
+   "kind": "user"
+  },
+  {
+   "id": "c2",
+   "name": "Pads"
+  }
+ ],
+ "next": "2:r1"
+}

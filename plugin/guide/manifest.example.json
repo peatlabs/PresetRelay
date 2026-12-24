@@ -1,0 +1,36 @@
+{
+  "relay": 1,
+  "plugin": { "name": "Example Synth", "id": "com.example.synth" },
+  "revision": "1",
+  "fieldDefs": [
+    { "key": "genre", "label": "Genre", "type": "string[]", "wellKnown": true },
+    { "key": "vendor.example.era", "label": "Era", "type": "string" }
+  ],
+  "presets": [
+    {
+      "id": "factory/bass/sub-001",
+      "name": "Sub Rumble",
+      "origin": "factory",
+      "creator": "Example Audio",
+      "description": "Deep sine-based sub bass with a short pluck, for low-end layers.",
+      "pack": { "id": "core", "name": "Core Library" },
+      "tags": ["sub", "clean"],
+      "categories": [["Bass", "Sub"]],
+      "fields": { "genre": ["Dubstep", "Trap"], "character": ["Dark", "Heavy"], "vendor.example.era": "2020" },
+      "rights": { "level": "free" },
+      "audition": { "kind": "keyed", "notes": [36, 43], "range": [24, 60], "tailSeconds": 2 }
+    },
+    {
+      "id": "pack/orchestra/strings-legato",
+      "name": "Legato Strings",
+      "origin": "pack",
+      "pack": { "id": "orch-vol1", "name": "Orchestral Vol. 1" },
+      "categories": [["Strings"]],
+      "rights": { "level": "restricted", "pack": "orch-vol1", "terms": "https://example.com/license" },
+      "audition": { "kind": "keyswitch", "keyswitches": [24], "notes": [60, 64, 67], "loadMs": 3000, "memoryMB": 900 }
+    }
+  ],
+  "collections": [
+    { "id": "user/favs", "name": "My Favorites", "kind": "user", "presetIds": ["factory/bass/sub-001"] }
+  ]
+}

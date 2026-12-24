@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>org.presetrelay.testau</string>
+<key>CFBundleName</key><string>PRTestAU</string>
+<key>CFBundleExecutable</key><string>PRTestAU</string>
+<key>CFBundlePackageType</key><string>BNDL</string>
+<key>CFBundleVersion</key><string>1</string><key>CFBundleShortVersionString</key><string>1.0</string>
+<key>AudioComponents</key><array><dict>
+<key>type</key><string>aumu</string><key>subtype</key><string>PCt1</string><key>manufacturer</key><string>PCnx</string>
+<key>name</key><string>PresetRelay: Test AU (v2)</string><key>description</key><string>Throwaway test AU</string>
+<key>version</key><integer>65536</integer><key>factoryFunction</key><string>PCFactory</string>
+<key>sandboxSafe</key><true/>
+</dict></array></dict></plist>

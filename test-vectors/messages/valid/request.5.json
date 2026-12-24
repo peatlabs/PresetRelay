@@ -1,0 +1,7 @@
+{
+ "op": "vendor.acme.ping",
+ "v": 1,
+ "payload": {
+  "x": 1
+ }
+}

@@ -1,0 +1,284 @@
+diff --git a/modules/juce_audio_plugin_client/AU/juce_AU_Wrapper.mm b/modules/juce_audio_plugin_client/AU/juce_AU_Wrapper.mm
+index 3759d5d..a242fd5 100644
+--- a/modules/juce_audio_plugin_client/AU/juce_AU_Wrapper.mm
++++ b/modules/juce_audio_plugin_client/AU/juce_AU_Wrapper.mm
+@@ -87,6 +87,110 @@ Agreement and JUCE Privacy Policy (both effective as of the 16th June 2020).
+ #include <juce_audio_processors/format_types/juce_LegacyAudioParameter.cpp>
+ #include <juce_audio_processors/format_types/juce_AU_Shared.h>
+ 
++// PresetRelay hook (optional): compiled in only when the plugin defines PRESETRELAY_JUCE_HOOK=1 and has the helper on its path.
++#if defined(PRESETRELAY_JUCE_HOOK) && PRESETRELAY_JUCE_HOOK
++ #if __has_include(<PresetRelay.h>)
++  #include <PresetRelay.h>
++  #include <PresetRelay_AU.h>
++ #else
++  #define PRESETRELAY_WITH_AU 1
++  #include <PresetRelay.hpp>
++ #endif
++ #include <mutex>
++ #include <string>
++ #define JUCE_PRESET_BRIDGE 1
++
++namespace presetrelayhook
++{
++    // Runs one request. A handler that throws, or a reply that cannot become a property list, gives an error dictionary, never null and
++    // never the previous reply. Returns a +1 retained dictionary, or nullptr only when even the error cannot be built.
++    inline CFPropertyListRef answer (presetrelay::Handler& handler, const std::string& request)
++    {
++        try
++        {
++            std::string reply;
++
++            try { reply = handler.handleRequest (request); }
++            catch (...) { reply = presetrelay::errorReply ("failed", "internal error"); }
++
++            if (auto* plist = presetrelay::jsonToCF (reply))
++                return plist;
++
++            return presetrelay::jsonToCF (presetrelay::errorReply ("failed", "the reply could not be converted"));
++        }
++        catch (...)
++        {
++            return nullptr;
++        }
++    }
++
++    // Adds the state marker (spec E.4) under the top-level key "PresetRelay" when the handler offers one and it converts. Never throws,
++    // never changes anything else in `dict`. Only SaveState calls it: RestoreState ignores the key (AUBase reads fixed keys and
++    // SaveState builds a new dictionary), so a restored marker is never handed back.
++    inline void addMarker (presetrelay::Handler& handler, CFMutableDictionaryRef dict)
++    {
++        try
++        {
++            if (auto* marker = presetrelay::markerToCF (handler.stateMarkerJson()))
++            {
++                CFDictionarySetValue (dict, CFSTR ("PresetRelay"), marker);
++                CFRelease (marker);
++            }
++        }
++        catch (...) {}
++    }
++
++    // The last reply, kept for the host's next read of the property. Every access holds the mutex; requests run outside it.
++    // The destructor releases the reply, so it goes away with the wrapper.
++    class ReplySlot
++    {
++    public:
++        ReplySlot() = default;
++        ReplySlot (const ReplySlot&) = delete;
++        ReplySlot& operator= (const ReplySlot&) = delete;
++        ~ReplySlot() { replace (nullptr); }
++
++        // Takes the caller's +1 reference.
++        void replace (CFPropertyListRef newValue)
++        {
++            CFPropertyListRef old;
++
++            {
++                std::lock_guard<std::mutex> guard (lock);
++                old = value;
++                value = newValue;
++            }
++
++            if (old != nullptr)
++                CFRelease (old);
++        }
++
++        // Takes the caller's +1 reference only when it returns true.
++        bool storeIfEmpty (CFPropertyListRef newValue)
++        {
++            std::lock_guard<std::mutex> guard (lock);
++
++            if (value != nullptr)
++                return false;
++
++            value = newValue;
++            return true;
++        }
++
++        // A +1 reference to the stored reply, or nullptr when there is none.
++        CFPropertyListRef copy()
++        {
++            std::lock_guard<std::mutex> guard (lock);
++            return value != nullptr ? (CFPropertyListRef) CFRetain (value) : nullptr;
++        }
++
++    private:
++        std::mutex lock;
++        CFPropertyListRef value = nullptr;
++    };
++}
++#endif
++
+ //==============================================================================
+ using namespace juce;
+ 
+@@ -117,6 +221,9 @@ Agreement and JUCE Privacy Policy (both effective as of the 16th June 2020).
+     }
+ 
+     std::unique_ptr<AudioProcessor> juceFilter;
++   #if JUCE_PRESET_BRIDGE
++    presetrelayhook::ReplySlot presetRelayReply;
++   #endif
+ };
+ 
+ //==============================================================================
+@@ -460,6 +567,15 @@ ComponentResult GetPropertyInfo (AudioUnitPropertyID inID,
+                     outWritable = false;
+                     return noErr;
+ 
++               #if JUCE_PRESET_BRIDGE
++                case presetrelay::kAUPropertyID:
++                    if (dynamic_cast<presetrelay::Handler*> (juceFilter.get()) == nullptr)
++                        break;
++                    outDataSize = sizeof (CFPropertyListRef);
++                    outWritable = true;
++                    return noErr;
++               #endif
++
+                 default: break;
+             }
+         }
+@@ -476,6 +592,51 @@ ComponentResult GetProperty (AudioUnitPropertyID inID,
+         {
+             switch (inID)
+             {
++               #if JUCE_PRESET_BRIDGE
++                case kAudioUnitProperty_PresentPreset:
++                    refreshPresetRelayName();   // then the base class answers with its current preset
++                    break;
++
++                case presetrelay::kAUPropertyID:
++                {
++                    auto* handler = dynamic_cast<presetrelay::Handler*> (juceFilter.get());
++                    if (handler == nullptr)
++                        return kAudioUnitErr_InvalidProperty;
++
++                    if (outData == nullptr)
++                        return kAudioUnitErr_InvalidPropertyValue;
++
++                    auto reply = presetRelayReply.copy();
++
++                    if (reply == nullptr)   // nothing requested yet: answer "hello"
++                    {
++                        auto fresh = presetrelayhook::answer (*handler, "{\"op\":\"hello\",\"v\":1}");
++
++                        if (fresh == nullptr)
++                            return kAudioUnitErr_InvalidPropertyValue;
++
++                        CFRetain (fresh);
++
++                        if (presetRelayReply.storeIfEmpty (fresh))
++                        {
++                            reply = fresh;
++                        }
++                        else   // a Set stored its reply first: that one wins
++                        {
++                            CFRelease (fresh);
++                            CFRelease (fresh);
++                            reply = presetRelayReply.copy();
++                        }
++                    }
++
++                    if (reply == nullptr)
++                        return kAudioUnitErr_InvalidPropertyValue;
++
++                    *(CFPropertyListRef*) outData = reply;   // the caller releases it
++                    return noErr;
++                }
++               #endif
++
+                 case kAudioUnitProperty_ParameterClumpName:
+ 
+                     if (auto* clumpNameInfo = (AudioUnitParameterNameInfo*) outData)
+@@ -622,6 +783,19 @@ ComponentResult SetProperty (AudioUnitPropertyID inID,
+         {
+             switch (inID)
+             {
++               #if JUCE_PRESET_BRIDGE
++                case presetrelay::kAUPropertyID:
++                {
++                    auto* handler = dynamic_cast<presetrelay::Handler*> (juceFilter.get());
++                    if (handler == nullptr || inData == nullptr || inDataSize < sizeof (CFPropertyListRef))
++                        return kAudioUnitErr_InvalidProperty;
++
++                    // The request runs outside the slot's mutex; a failed reply is stored as an error dictionary, so the next read never returns an old one.
++                    presetRelayReply.replace (presetrelayhook::answer (*handler, presetrelay::cfToJson (*(CFPropertyListRef const*) inData)));
++                    return noErr;
++                }
++               #endif
++
+                #if JucePlugin_ProducesMidiOutput || JucePlugin_IsMidiEffect
+                 case kAudioUnitProperty_MIDIOutputCallback:
+                     if (inDataSize < sizeof (AUMIDIOutputCallbackStruct))
+@@ -695,9 +869,58 @@ ComponentResult SetProperty (AudioUnitPropertyID inID,
+         return MusicDeviceBase::SetProperty (inID, inScope, inElement, inData, inDataSize);
+     }
+ 
++   #if JUCE_PRESET_BRIDGE
++    // Shows the loaded catalog preset's name through the ordinary current preset (spec E.5): AUBase answers
++    // kAudioUnitProperty_PresentPreset and writes the ClassInfo "name" from its own current preset. Does nothing when the
++    // plugin reports no name or the base class already holds it; the factory preset list and restore are untouched.
++    // NewCustomPresetSet takes its own reference to the name and releases the old one. Never throws.
++    void refreshPresetRelayName()
++    {
++        try
++        {
++            auto* handler = dynamic_cast<presetrelay::Handler*> (juceFilter.get());
++            if (handler == nullptr)
++                return;
++
++            const auto name = handler->currentPresetName();
++            if (name.empty())
++                return;
++
++            CFUniquePtr<CFStringRef> wanted (CFStringCreateWithBytes (kCFAllocatorDefault, (const UInt8*) name.data(),
++                                                                     (CFIndex) name.size(), kCFStringEncodingUTF8, false));
++            if (wanted == nullptr)
++                return;
++
++            // JUCE changes the name from the message thread; refreshing from any other thread could race with that.
++            if (! MessageManager::getInstance()->isThisTheMessageThread())
++                return;
++
++            AUPreset held { -1, nullptr };
++
++            if (MusicDeviceBase::GetProperty (kAudioUnitProperty_PresentPreset, kAudioUnitScope_Global, 0, &held) == noErr
++                && held.presetName != nullptr)
++            {
++                const bool same = CFStringCompare (held.presetName, wanted.get(), 0) == kCFCompareEqualTo;
++                CFRelease (held.presetName);   // GetProperty handed us a reference
++
++                if (same)
++                    return;
++            }
++
++            AUPreset fresh { -1, wanted.get() };
++            NewCustomPresetSet (fresh);
++        }
++        catch (...) {}
++    }
++   #endif
++
+     //==============================================================================
+     ComponentResult SaveState (CFPropertyListRef* outData) override
+     {
++       #if JUCE_PRESET_BRIDGE
++        refreshPresetRelayName();   // before the base class writes the ClassInfo name
++       #endif
++
+         ComponentResult err = MusicDeviceBase::SaveState (outData);
+ 
+         if (err != noErr)
+@@ -723,6 +946,11 @@ ComponentResult SaveState (CFPropertyListRef* outData) override
+                 CFUniquePtr<CFStringRef> key (CFStringCreateWithCString (kCFAllocatorDefault, JUCE_STATE_DICTIONARY_KEY, kCFStringEncodingUTF8));
+                 CFDictionarySetValue (dict, key.get(), ourState.get());
+             }
++
++       #if JUCE_PRESET_BRIDGE
++        if (auto* handler = dynamic_cast<presetrelay::Handler*> (juceFilter.get()))
++            presetrelayhook::addMarker (*handler, dict);
++       #endif
+         }
+ 
+         return noErr;

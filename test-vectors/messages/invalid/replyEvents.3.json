@@ -1,0 +1,10 @@
+{
+ "ok": true,
+ "events": [
+  {
+   "type": "loadFailed",
+   "id": "a"
+  }
+ ],
+ "next": "5"
+}

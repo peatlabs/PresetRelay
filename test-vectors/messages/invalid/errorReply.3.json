@@ -1,0 +1,1 @@
+{ "ok": false, "error": { "code": "needs_authorization", "reason": "licence-key-ABC123" } }

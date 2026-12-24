@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "preset": {
+  "id": "a",
+  "name": "b",
+  "available": true,
+  "unavailableReason": "library not installed"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "ok": true,
+ "events": [
+  {
+   "type": "presetChanged",
+   "id": "factory/test/3"
+  }
+ ],
+ "next": "7"
+}

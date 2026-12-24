@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "relay": 1,
+ "plugin": {
+  "name": "X",
+  "id": "com.x",
+  "startupMs": 12000
+ },
+ "access": "catalog",
+ "ops": [
+  "hello"
+ ],
+ "revision": "r1",
+ "authorization": {
+  "state": "limited",
+  "reason": "trial"
+ }
+}

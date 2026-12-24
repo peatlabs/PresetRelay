@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "parameters": [
+  {
+   "id": "cutoff",
+   "name": "Cutoff",
+   "role": "filter.cutoff",
+   "section": "Filter",
+   "unit": "Hz",
+   "min": 20,
+   "max": 20000,
+   "default": 1000,
+   "step": 1
+  },
+  {
+   "id": 7,
+   "name": "Level"
+  }
+ ],
+ "macros": [
+  "macro.1"
+ ]
+}

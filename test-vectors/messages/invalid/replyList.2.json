@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "presets": [
+  {
+   "id": "a",
+   "name": "b",
+   "rights": {
+    "level": "secret"
+   }
+  }
+ ],
+ "revision": "1"
+}

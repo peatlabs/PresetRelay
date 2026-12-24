@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "events": [
+  {
+   "type": "catalogChanged"
+  }
+ ],
+ "next": "6"
+}

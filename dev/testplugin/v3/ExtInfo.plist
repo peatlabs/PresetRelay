@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>org.presetrelay.testauv3.ext</string>
+<key>CFBundleName</key><string>PRTestAUv3Ext</string><key>CFBundleExecutable</key><string>PRTestAUv3Ext</string>
+<key>CFBundlePackageType</key><string>XPC!</string><key>CFBundleVersion</key><string>1</string><key>CFBundleShortVersionString</key><string>1.0</string>
+<key>NSExtension</key><dict>
+ <key>NSExtensionPointIdentifier</key><string>com.apple.AudioUnit</string>
+ <key>NSExtensionPrincipalClass</key><string>PRTestAUv3Factory</string>
+ <key>NSExtensionAttributes</key><dict>
+  <key>AudioComponents</key><array><dict>
+   <key>type</key><string>aumu</string><key>subtype</key><string>PCt3</string><key>manufacturer</key><string>PCnx</string>
+   <key>name</key><string>PresetRelay: Test AU (v3)</string><key>description</key><string>Throwaway test AUv3</string>
+   <key>version</key><integer>65536</integer><key>sandboxSafe</key><true/><key>tags</key><array><string>Synth</string></array>
+  </dict></array>
+ </dict>
+</dict></dict></plist>

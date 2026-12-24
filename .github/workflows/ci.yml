@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      # Actions are pinned to full commit SHAs. The comment names the tag each one was resolved from.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      # The CLAP headers are fetched at a pinned commit (tag 1.2.7), never stored in this repository.
+      - name: Fetch the CLAP headers
+        # The runner context is not available in a job's env, so the path is exported from a step.
+        run: |
+          echo "CLAP_INCLUDE=$RUNNER_TEMP/clap/include" >> "$GITHUB_ENV"
+          git init "$RUNNER_TEMP/clap"
+          git -C "$RUNNER_TEMP/clap" fetch --depth 1 https://github.com/free-audio/clap 29ffcc273be7c7c651f6c9953b99e69700e2387a
+          git -C "$RUNNER_TEMP/clap" checkout --detach FETCH_HEAD
+          test -f "$RUNNER_TEMP/clap/include/clap/clap.h"
+      - run: pip install -r requirements.txt
+      - run: make test

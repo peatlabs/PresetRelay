@@ -1,0 +1,6 @@
+{
+ "ok": true,
+ "entitled": {
+  "a\u0000b": "owned"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "relay": 1,
+ "plugin": {
+  "name": "X",
+  "id": "com.x",
+  "startupMs": 1.5
+ },
+ "access": "catalog",
+ "ops": [
+  "hello"
+ ],
+ "revision": "r1"
+}

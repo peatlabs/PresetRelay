@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/presetrelay/protocol.schema.json",
+  "$comment": "CC0 1.0 Universal: dedicated to the public domain (LICENSE-SPEC).",
+  "title": "PresetRelay protocol messages (v0.2 draft)",
+  "description": "Every request and reply of the protocol, as JSON Schema. Validate a request against #/$defs/request, and a plugin's reply against the reply definition for that request's op (replyHello, replyList, ...), or against errorReply when ok is false. The schema describes what a conforming plugin emits and what a host sends. It is for plugin conformance checks, not for host acceptance: a host MUST NOT reject a reply for an unknown enumeration value or an unknown key (spec 10). Unknown extra keys are allowed everywhere (extension points: vendor.<name>.<key>). Replies to vendor.<name>.<op> requests are not described here. Id length is limited to 512 BYTES in UTF-8 by the spec; JSON Schema counts characters, so check bytes separately (tools/vectors.py does).",
+  "$defs": {
+    "id": { "type": "string", "minLength": 1, "maxLength": 512, "pattern": "^[^\\u0000]+$" },
+    "base64": { "type": "string", "minLength": 1, "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$" },
+    "rights": {
+      "type": "object", "required": ["level"],
+      "properties": { "level": { "enum": ["free", "restricted", "private"] }, "license": { "type": "string" }, "pack": { "$ref": "#/$defs/id" }, "terms": { "type": "string" }, "acquire": { "type": "string", "pattern": "^https://" } }
+    },
+    "authorization": { "type": "object", "required": ["state"], "properties": { "state": { "enum": ["ok", "needed", "limited"] }, "reason": { "enum": ["expired", "not_activated", "offline", "revoked", "trial", "demo", "other"] } } },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "analysis": { "enum": ["allow", "ask", "deny"] }, "ai": { "enum": ["allow", "ask", "deny"] }, "training": { "enum": ["allow", "deny"] },
+        "capture": { "enum": ["allow", "deny"] }, "share": { "enum": ["allow", "ask", "deny"] }, "render": { "enum": ["allow", "ask", "deny"] }
+      }
+    },
+    "audition": {
+      "type": "object",
+      "properties": {
+        "kind": { "enum": ["keyed", "drums", "keyswitch", "sequence", "arranger", "pad", "oneshot", "insert", "send", "generator"] },
+        "notes": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 127 } },
+        "range": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 127 }, "minItems": 2, "maxItems": 2 },
+        "velocity": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 127 }, "minItems": 2, "maxItems": 2 },
+        "keyswitches": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 127 } },
+        "monophonic": { "type": "boolean" },
+        "input": { "enum": ["drums", "bass", "guitar", "vocal", "keys", "full-mix", "noise", "any"] },
+        "needsSidechain": { "type": "boolean" }, "inputLevelDb": { "type": "number" }, "tempoSync": { "type": "boolean" },
+        "tailSeconds": { "type": "number", "minimum": 0 }, "loadMs": { "type": "number", "minimum": 0 }, "memoryMB": { "type": "number", "minimum": 0 }
+      }
+    },
+    "controlEntry": {
+      "type": "object", "required": ["source", "target"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 }, "target": { "type": "string", "minLength": 1 },
+        "amount": { "type": "number", "minimum": -1, "maximum": 1 },
+        "polarity": { "enum": ["up", "down", "bipolar"] },
+        "fixed": { "type": "boolean" },
+        "mode": { "const": "scales" },
+        "scales": { "type": "string" }
+      },
+      "if": { "required": ["mode"] }, "then": { "required": ["scales"] }
+    },
+    "stateInfo": {
+      "type": "object",
+      "properties": {
+        "portability": { "enum": ["self-contained", "reference", "requires-content"] },
+        "requires": { "type": "array", "items": { "type": "object", "required": ["name"], "properties": { "kind": { "enum": ["file", "pack", "plugin", "hardware"] }, "name": { "type": "string" }, "hash": { "type": "string" } } } }
+      }
+    },
+    "record": {
+      "type": "object", "required": ["id", "name"],
+      "dependentSchemas": { "unavailableReason": { "required": ["available"], "properties": { "available": { "const": false } } } },
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1 },
+        "available": { "type": "boolean" },
+        "unavailableReason": { "type": "string", "maxLength": 200 },
+        "kind": { "enum": ["single", "composite"] },
+        "uses": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "state": { "$ref": "#/$defs/stateInfo" },
+        "creator": { "type": "string" }, "description": { "type": "string" }, "bank": { "type": "string" },
+        "pack": { "type": "object", "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string" }, "version": { "type": "string" } } },
+        "origin": { "enum": ["factory", "pack", "user", "cloud"] },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "categories": { "type": "array", "items": { "type": "array", "items": { "type": "string" }, "minItems": 1 } },
+        "fields": { "type": "object" },
+        "favorite": { "type": "boolean" }, "rating": { "type": "integer", "minimum": 0, "maximum": 5 }, "notes": { "type": "string" },
+        "created": { "type": "string" }, "modified": { "type": "string" },
+        "location": { "type": "object", "properties": { "kind": { "enum": ["file", "db", "internal"] }, "uri": { "type": "string" } } },
+        "rights": { "$ref": "#/$defs/rights" }, "policy": { "$ref": "#/$defs/policy" }, "audition": { "$ref": "#/$defs/audition" },
+        "controls": { "type": "array", "items": { "$ref": "#/$defs/controlEntry" } },
+        "related": { "type": "array", "items": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/$defs/id" }, "relation": { "enum": ["variation", "init", "companion", "similar"] } } } },
+        "preview": { "type": "object", "properties": { "audio": { "type": "string" } } },
+        "program": { "type": "object", "properties": { "msb": { "type": "integer", "minimum": 0, "maximum": 127 }, "lsb": { "type": "integer", "minimum": 0, "maximum": 127 }, "pc": { "type": "integer", "minimum": 0, "maximum": 127 } } }
+      }
+    },
+    "collectionSummary": {
+      "type": "object", "required": ["id", "name"], "not": { "required": ["presetIds"] },
+      "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string" }, "kind": { "enum": ["factory", "user", "smart"] }, "description": { "type": "string" }, "modified": { "type": "string" } }
+    },
+    "collection": {
+      "type": "object", "required": ["id", "name"],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string" }, "kind": { "enum": ["factory", "user", "smart"] }, "presetIds": { "type": "array", "items": { "$ref": "#/$defs/id" } }, "description": { "type": "string" }, "modified": { "type": "string" } }
+    },
+    "errorCode": { "enum": ["unsupported", "not_found", "busy", "rate_limited", "bad_request", "not_available", "not_entitled", "needs_authorization", "unsaved", "denied", "failed"] },
+    "errorBody": {
+      "type": "object", "required": ["code"],
+      "properties": { "code": { "$ref": "#/$defs/errorCode" }, "message": { "type": "string" }, "reason": { "enum": ["expired", "not_activated", "offline", "revoked", "other"] }, "retryAfterMs": { "type": "integer", "minimum": 1 } },
+      "if": { "properties": { "code": { "const": "rate_limited" } }, "required": ["code"] }, "then": { "required": ["retryAfterMs"] }
+    },
+    "errorReply": {
+      "type": "object", "required": ["ok", "error"],
+      "properties": { "ok": { "const": false }, "error": { "$ref": "#/$defs/errorBody" } }
+    },
+
+    "request": {
+      "type": "object", "required": ["op"],
+      "properties": { "v": { "type": "integer", "minimum": 1 } },
+      "oneOf": [
+        { "properties": { "op": { "const": "hello" }, "host": { "type": "object", "properties": { "name": { "type": "string" }, "version": { "type": "string" } } } } },
+        { "properties": { "op": { "const": "list" }, "cursor": { "type": "string" }, "limit": { "type": "integer", "minimum": 1 }, "fields": { "type": "array", "items": { "type": "string" } } } },
+        { "required": ["id"], "properties": { "op": { "const": "get" }, "id": { "$ref": "#/$defs/id" } } },
+        { "properties": { "op": { "const": "collections" }, "cursor": { "type": "string" }, "limit": { "type": "integer", "minimum": 1 } } },
+        { "required": ["id"], "properties": { "op": { "const": "collection" }, "id": { "$ref": "#/$defs/id" }, "cursor": { "type": "string" } } },
+        { "required": ["id"], "properties": { "op": { "const": "load" }, "id": { "$ref": "#/$defs/id" }, "discardEdits": { "type": "boolean" }, "async": { "type": "boolean" }, "reveal": { "type": "boolean" } } },
+        { "properties": { "op": { "const": "current" } } },
+        { "anyOf": [ { "required": ["packs"] }, { "required": ["ids"] } ], "properties": { "op": { "const": "entitled" }, "packs": { "type": "array", "items": { "$ref": "#/$defs/id" } }, "ids": { "type": "array", "items": { "$ref": "#/$defs/id" } } } },
+        { "properties": { "op": { "const": "events" }, "since": { "type": "string" } } },
+        { "properties": { "op": { "const": "params" } } },
+        { "required": ["id"], "properties": { "op": { "const": "exportState" }, "id": { "$ref": "#/$defs/id" } } },
+        { "required": ["id"], "properties": { "op": { "const": "referenceState" }, "id": { "$ref": "#/$defs/id" } } },
+        { "properties": { "op": { "type": "string", "pattern": "^vendor\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_.-]+$" } } }
+      ]
+    },
+
+    "replyHello": {
+      "type": "object", "required": ["ok", "relay", "plugin", "access", "ops", "revision"],
+      "properties": {
+        "ok": { "const": true }, "relay": { "const": 1 },
+        "plugin": { "type": "object", "required": ["name", "id"], "properties": { "name": { "type": "string" }, "id": { "type": "string" }, "version": { "type": "string" }, "kind": { "enum": ["instrument", "effect", "midi-effect", "other"] }, "identity": { "type": "object" }, "accessibilityProfile": { "type": "integer", "minimum": 1 }, "startupMs": { "type": "integer", "minimum": 0, "maximum": 600000 } } },
+        "access": { "enum": ["catalog", "audition", "insight", "open"] },
+        "ops": { "type": "array", "items": { "type": "string" } },
+        "revision": { "type": "string" },
+        "building": { "type": "boolean" },
+        "idStability": { "enum": ["permanent", "per-install", "session"] },
+        "authorization": { "$ref": "#/$defs/authorization" },
+        "packs": { "type": "array", "items": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string" }, "rights": { "$ref": "#/$defs/rights" }, "policy": { "$ref": "#/$defs/policy" } } } },
+        "counts": { "type": "object", "properties": { "presets": { "type": "integer", "minimum": 0 } } },
+        "limits": { "type": "object", "properties": { "pageMax": { "type": "integer", "minimum": 1 }, "timeoutMs": { "type": "integer", "minimum": 1, "maximum": 60000 }, "loadsPerMinute": { "type": "integer", "minimum": 0 }, "loadMode": { "const": "async" } } },
+        "fieldDefs": { "type": "array", "items": { "type": "object", "required": ["key"], "properties": { "key": { "type": "string" }, "label": { "type": "string" }, "type": { "enum": ["string", "string[]", "number", "bool", "enum"] }, "values": { "type": "array", "items": { "type": "string" } }, "wellKnown": { "type": "boolean" } } } },
+        "policy": { "$ref": "#/$defs/policy" }
+      }
+    },
+    "replyList": {
+      "type": "object", "required": ["ok", "presets", "revision"],
+      "properties": { "ok": { "const": true }, "presets": { "type": "array", "items": { "$ref": "#/$defs/record" } }, "next": { "type": "string", "minLength": 1 }, "revision": { "type": "string" } }
+    },
+    "replyGet": { "type": "object", "required": ["ok", "preset"], "properties": { "ok": { "const": true }, "preset": { "$ref": "#/$defs/record" } } },
+    "replyCollections": {
+      "type": "object", "required": ["ok", "collections"],
+      "properties": { "ok": { "const": true }, "collections": { "type": "array", "items": { "$ref": "#/$defs/collectionSummary" } }, "next": { "type": "string", "minLength": 1 } }
+    },
+    "replyCollection": {
+      "type": "object", "required": ["ok", "collection"],
+      "properties": { "ok": { "const": true }, "collection": { "allOf": [ { "$ref": "#/$defs/collection" }, { "required": ["presetIds"] } ] }, "next": { "type": "string", "minLength": 1 } }
+    },
+    "replyLoad": { "type": "object", "required": ["ok"], "properties": { "ok": { "const": true }, "pending": { "type": "boolean" } } },
+    "replyCurrent": {
+      "type": "object", "required": ["ok"],
+      "properties": { "ok": { "const": true }, "id": { "$ref": "#/$defs/id" }, "modified": { "type": "boolean" }, "rights": { "$ref": "#/$defs/rights" }, "authorization": { "$ref": "#/$defs/authorization" } }
+    },
+    "replyEntitled": {
+      "type": "object", "required": ["ok", "entitled"],
+      "properties": { "ok": { "const": true }, "entitled": { "type": "object", "propertyNames": { "$ref": "#/$defs/id" }, "additionalProperties": { "enum": ["owned", "not_owned", "unknown"] } } }
+    },
+    "stateMarker": {
+      "$comment": "Draft, optional (spec Appendix E.4). Carried as the value of the top-level key PresetRelay in an Audio Unit fullState, not in a relay message.",
+      "type": "object", "required": ["relay", "id"], "additionalProperties": false,
+      "properties": { "relay": { "const": 1 }, "id": { "$ref": "#/$defs/id" }, "modified": { "type": "boolean" }, "revision": { "type": "string", "minLength": 1, "maxLength": 256 } }
+    },
+    "event": {
+      "type": "object", "required": ["type"],
+      "properties": { "type": { "enum": ["presetChanged", "catalogChanged", "loaded", "loadFailed", "authorizationChanged"] }, "state": { "enum": ["ok", "needed", "limited"] }, "id": { "$ref": "#/$defs/id" }, "revision": { "type": "string" }, "error": { "$ref": "#/$defs/errorBody" } },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "presetChanged" } }, "required": ["type"] }, "then": { "required": ["id"] } },
+        { "if": { "properties": { "type": { "const": "loaded" } }, "required": ["type"] }, "then": { "required": ["id"] } },
+        { "if": { "properties": { "type": { "const": "loadFailed" } }, "required": ["type"] }, "then": { "required": ["id", "error"] } },
+        { "if": { "properties": { "type": { "const": "catalogChanged" } }, "required": ["type"] }, "then": { "required": ["revision"] } },
+        { "if": { "properties": { "type": { "const": "authorizationChanged" } }, "required": ["type"] }, "then": { "required": ["state"] } }
+      ]
+    },
+    "replyEvents": {
+      "type": "object", "required": ["ok", "events", "next"],
+      "properties": { "ok": { "const": true }, "next": { "type": "string", "minLength": 1 }, "events": { "type": "array", "items": { "$ref": "#/$defs/event" } } }
+    },
+    "replyParams": {
+      "type": "object", "required": ["ok", "parameters"],
+      "properties": {
+        "ok": { "const": true },
+        "parameters": { "type": "array", "items": { "type": "object", "required": ["id", "name"], "properties": { "id": { "type": ["string", "integer"] }, "name": { "type": "string" }, "role": { "type": "string" }, "section": { "type": "string" }, "unit": { "type": "string" }, "min": { "type": "number" }, "max": { "type": "number" }, "default": { "type": "number" }, "step": { "type": "number" } } } },
+        "macros": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "replyReferenceState": {
+      "type": "object", "required": ["ok", "state", "stateKind", "portability"],
+      "properties": {
+        "ok": { "const": true }, "state": { "$ref": "#/$defs/base64", "maxLength": 8192 }, "stateKind": { "type": "string", "minLength": 1 },
+        "portability": { "const": "reference" },
+        "requires": { "type": "array", "items": { "type": "object", "required": ["name"], "properties": { "kind": { "enum": ["file", "pack", "plugin", "hardware"] } } } }
+      }
+    },
+    "replyExportState": {
+      "type": "object", "required": ["ok", "state", "stateKind"],
+      "properties": {
+        "ok": { "const": true }, "state": { "$ref": "#/$defs/base64" }, "stateKind": { "type": "string", "minLength": 1 },
+        "portability": { "enum": ["self-contained", "reference", "requires-content"] },
+        "requires": { "type": "array", "items": { "type": "object", "required": ["name"] } },
+        "parts": { "type": "array", "items": { "type": "object", "required": ["id", "state", "stateKind"], "properties": { "id": { "$ref": "#/$defs/id" }, "state": { "$ref": "#/$defs/base64" }, "stateKind": { "type": "string", "minLength": 1 } } } }
+      }
+    }
+  }
+}

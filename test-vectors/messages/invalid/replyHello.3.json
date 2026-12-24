@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "relay": 1,
+ "plugin": { "name": "X", "id": "com.x" },
+ "access": "catalog",
+ "ops": ["hello", "list", "get"],
+ "revision": "r1",
+ "packs": [ { "id": "p", "rights": { "level": "restricted", "acquire": "file:///Users/someone/unlock" } } ]
+}

@@ -1,0 +1,8 @@
+{
+ "ok": true,
+ "entitled": {
+  "p": "owned",
+  "q": "not_owned",
+  "r": "unknown"
+ }
+}

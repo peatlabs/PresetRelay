@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "state": "AAEC",
+ "stateKind": "juce.setStateInformation/x",
+ "parts": [
+  {
+   "id": "p1",
+   "state": "AA==",
+   "stateKind": "juce.setStateInformation/x"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "relay": 1,
+ "plugin": {
+  "name": "X",
+  "id": "com.x",
+  "kind": "effect"
+ },
+ "access": "audition",
+ "ops": [
+  "hello"
+ ],
+ "revision": "building",
+ "building": true,
+ "idStability": "per-install",
+ "limits": {
+  "pageMax": 500,
+  "timeoutMs": 15000,
+  "loadsPerMinute": 60,
+  "loadMode": "async"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "collections": [
+  {
+   "id": "c1",
+   "name": "Favorites",
+   "presetIds": [
+    "a"
+   ]
+  }
+ ]
+}

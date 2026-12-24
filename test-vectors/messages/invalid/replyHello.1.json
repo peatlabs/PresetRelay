@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "relay": "1",
+ "plugin": {
+  "name": "X",
+  "id": "x"
+ },
+ "access": "catalog",
+ "ops": [],
+ "revision": "1"
+}

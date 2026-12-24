@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "events": [
+  {
+   "type": "loadFailed",
+   "id": "a",
+   "error": {
+    "code": "failed",
+    "message": "sample set missing"
+   }
+  }
+ ],
+ "next": "5"
+}

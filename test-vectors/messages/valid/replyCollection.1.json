@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "collection": {
+  "id": "c1",
+  "name": "Favorites",
+  "kind": "user",
+  "presetIds": [
+   "factory/test/2",
+   "factory/test/5"
+  ]
+ },
+ "next": "2:r1"
+}

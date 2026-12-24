@@ -1,0 +1,112 @@
+{
+  "_about": "The reference catalog for dialogue.json. Build your implementation from this file (plugin, access, limits, presets, collections, entitled) and run: tools/vectors.py replay <your command>. CC0.",
+  "plugin": {
+    "name": "Vector Test",
+    "id": "com.presetrelay.vectors"
+  },
+  "access": "audition",
+  "limits": {
+    "loadsPerMinute": 3
+  },
+  "presets": [
+    {
+      "id": "factory/test/1",
+      "name": "Test Preset 1",
+      "origin": "factory",
+      "categories": [
+        [
+          "Test",
+          "Odd"
+        ]
+      ],
+      "tags": [
+        "test"
+      ]
+    },
+    {
+      "id": "factory/test/2",
+      "name": "Test Preset 2",
+      "origin": "factory",
+      "categories": [
+        [
+          "Test",
+          "Even"
+        ]
+      ],
+      "tags": [
+        "test"
+      ]
+    },
+    {
+      "id": "factory/test/3",
+      "name": "Test Preset 3",
+      "origin": "factory",
+      "categories": [
+        [
+          "Test",
+          "Odd"
+        ]
+      ],
+      "tags": [
+        "test"
+      ]
+    },
+    {
+      "id": "factory/test/4",
+      "name": "Test Preset 4",
+      "origin": "factory",
+      "categories": [
+        [
+          "Test",
+          "Even"
+        ]
+      ],
+      "tags": [
+        "test"
+      ]
+    },
+    {
+      "id": "factory/test/5",
+      "name": "Test Preset 5",
+      "origin": "pack",
+      "pack": {
+        "id": "demo",
+        "name": "Demo Pack"
+      },
+      "categories": [
+        [
+          "Test",
+          "Odd"
+        ]
+      ],
+      "tags": [
+        "test"
+      ],
+      "rights": {
+        "level": "restricted",
+        "pack": "demo"
+      }
+    }
+  ],
+  "collections": [
+    {
+      "id": "c1",
+      "name": "Favorites",
+      "kind": "user",
+      "presetIds": [
+        "factory/test/2",
+        "factory/test/5"
+      ]
+    }
+  ],
+  "entitled": {
+    "demo": "not_owned",
+    "factory/test/5": "not_owned"
+  },
+  "currentRights": {
+    "factory/test/5": {
+      "level": "restricted",
+      "pack": "demo"
+    }
+  }
+}

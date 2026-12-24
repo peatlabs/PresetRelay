@@ -1,0 +1,7 @@
+{
+ "ok": false,
+ "error": {
+  "code": "unsaved",
+  "message": "loading would discard unsaved edits"
+ }
+}

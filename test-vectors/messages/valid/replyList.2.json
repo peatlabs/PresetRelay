@@ -1,0 +1,63 @@
+{
+ "ok": true,
+ "presets": [
+  {
+   "id": "factory/test/1",
+   "name": "Test Preset 1",
+   "categories": [
+    [
+     "Bass",
+     "Sub"
+    ]
+   ],
+   "tags": [
+    "a"
+   ],
+   "rights": {
+    "level": "restricted",
+    "pack": "p"
+   },
+   "program": {
+    "msb": 1,
+    "lsb": 0,
+    "pc": 12
+   },
+   "state": {
+    "portability": "requires-content",
+    "requires": [
+     {
+      "kind": "file",
+      "name": "samples.bin"
+     }
+    ]
+   },
+   "controls": [
+    {
+     "source": "modwheel",
+     "target": "filter.cutoff",
+     "amount": 0.5,
+     "polarity": "up"
+    },
+    {
+     "source": "velocity",
+     "target": "amp.level",
+     "fixed": true
+    }
+   ],
+   "audition": {
+    "kind": "keyed",
+    "notes": [
+     48,
+     60
+    ],
+    "range": [
+     36,
+     84
+    ]
+   },
+   "vendor.x.thing": 1
+  }
+ ],
+ "next": "1",
+ "revision": "1"
+}

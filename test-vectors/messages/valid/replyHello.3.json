@@ -1,0 +1,38 @@
+{
+ "ok": true,
+ "relay": 1,
+ "plugin": {
+  "name": "X",
+  "id": "com.x"
+ },
+ "access": "catalog",
+ "ops": [
+  "hello",
+  "list",
+  "get"
+ ],
+ "revision": "r1",
+ "policy": {
+  "ai": "ask",
+  "training": "deny"
+ },
+ "packs": [
+  {
+   "id": "vintage-brass",
+   "name": "Vintage Brass",
+   "rights": {
+    "level": "restricted",
+    "pack": "vintage-brass",
+    "acquire": "https://example.com/vintage-brass"
+   },
+   "policy": {
+    "ai": "deny",
+    "render": "ask",
+    "share": "allow"
+   }
+  }
+ ],
+ "authorization": {
+  "state": "ok"
+ }
+}

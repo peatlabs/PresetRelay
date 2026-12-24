@@ -1,0 +1,8 @@
+{
+ "ok": true,
+ "relay": 1,
+ "plugin": { "name": "X", "id": "com.x", "accessibilityProfile": 1 },
+ "access": "audition",
+ "ops": [ "hello", "list", "get", "load", "referenceState" ],
+ "revision": "r1"
+}
