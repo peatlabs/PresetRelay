@@ -56,7 +56,7 @@ static int runName(const std::function<std::string(Catalog&)>& nameOf, int& note
         const std::string n = nameOf(c);
         r.hasStateName = r.hasPresetName = true;
         r.stateName = r.presetName = n;
-        if (n != c.currentPresetName()) ++notes;
+        if (n != c.relayPresetName()) ++notes;
         return r;
     });
 }
@@ -97,7 +97,7 @@ int main() {
         return r;
     }) > 0);
     int notes = 0;
-    check("a plugin that reports the preset's name passes", runName([](Catalog& c) { return c.currentPresetName(); }, notes) == 0 && notes == 0);
+    check("a plugin that reports the preset's name passes", runName([](Catalog& c) { return c.relayPresetName(); }, notes) == 0 && notes == 0);
     check("a plugin that reports Untitled still passes (a note, not a failure)", runName([](Catalog&) { return std::string("Untitled"); }, notes) == 0);
     check("a plugin that reports no name still passes", runName([](Catalog&) { return std::string(); }, notes) == 0);
     std::printf(failures == 0 ? "ALL PASSED\n" : "%d FAILED\n", failures);

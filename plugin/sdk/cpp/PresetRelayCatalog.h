@@ -863,7 +863,7 @@ public:
     // name comes from the cached record only; this never builds the catalog). A name is not an id, so idStability does
     // not matter. The text is valid UTF-8 (bad bytes become U+FFFD), control characters become spaces, ends are
     // trimmed, and it is cut to 128 bytes on a code point boundary.
-    std::string currentPresetName() override {
+    std::string relayPresetName() override {
         try {
             if (!enabled_ || stopped_) return {};
             const CatalogConfig cfg = configCopy();

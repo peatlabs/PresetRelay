@@ -433,7 +433,7 @@ You SHOULD also report the loaded preset's name in the normal place for your for
 
 Offer only that one entry, not a whole program list, and leave your factory preset list alone. The name is at most 128 bytes. It can stay after an edit. When you don't know what's loaded, report your usual default.
 
-With the helpers, override `Handler::currentPresetName()` or use `Catalog::currentPresetName()`. In Swift, it's `PRCatalog.currentPresetName()`, and `PRCatalog.stateMarker()` gives you the key. The JUCE patches copy the name for you. `relaycheck` only prints a note if the name is missing.
+With the helpers, override `Handler::relayPresetName()` or use `Catalog::relayPresetName()`. In Swift, it's `PRCatalog.currentPresetName()`, and `PRCatalog.stateMarker()` gives you the key. The JUCE patches copy the name for you. `relaycheck` only prints a note if the name is missing.
 
 Don't do any of this for VST3 or CLAP yet. Their saved state is a single block of data with no safe place to add to it. Changing it could stop older versions of your plugin from opening newer projects.
 

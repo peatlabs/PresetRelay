@@ -40,7 +40,7 @@ struct Handler {
     // Optional (spec Appendix E.5): the display name of the catalog preset that is loaded, or an empty string when the
     // plugin cannot tell. Display text only, valid UTF-8, at most 128 bytes. The AU glue reads it from the host's
     // current-preset and state-save paths, so it must never throw, never block and be safe on any thread.
-    virtual std::string currentPresetName() { return std::string(); }
+    virtual std::string relayPresetName() { return std::string(); }
 };
 
 enum class Access { catalog = 1, audition = 2, insight = 3, open = 4 };

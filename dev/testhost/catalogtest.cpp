@@ -1119,31 +1119,31 @@ static void presetName() {
     c.records = [] { return std::vector<std::string>{rec("s/1", "One"), rec("s/2", "  Warm \\\"Pad\\\"\\t  "),
             rec("s/3", "Caf\xC3\xA9")}; };
     c.current = [&] { return CurrentPreset{cur, false, ""}; };
-    check("no name before the catalog is cached", c.currentPresetName().empty());
+    check("no name before the catalog is cached", c.relayPresetName().empty());
     c.handleRequest(req("list"));
-    check("the cached record name is returned, trimmed, controls to spaces", c.currentPresetName() == "Warm \"Pad\"",
-            c.currentPresetName());
+    check("the cached record name is returned, trimmed, controls to spaces", c.relayPresetName() == "Warm \"Pad\"",
+            c.relayPresetName());
     cur = "s/3";
-    check("a non-ASCII name is kept", c.currentPresetName() == "Caf\xC3\xA9");
+    check("a non-ASCII name is kept", c.relayPresetName() == "Caf\xC3\xA9");
     cur = "";
-    check("no current id gives none", c.currentPresetName().empty());
+    check("no current id gives none", c.relayPresetName().empty());
     cur = "s/9";
-    check("an id the cached catalog does not hold gives none", c.currentPresetName().empty());
+    check("an id the cached catalog does not hold gives none", c.relayPresetName().empty());
     cur = "s/1";
     c.reconfigure([](CatalogConfig& cfg) { cfg.idStability = "session"; });
-    check("idStability session does not matter for a name", c.currentPresetName() == "One");
+    check("idStability session does not matter for a name", c.relayPresetName() == "One");
     c.reconfigure([](CatalogConfig& cfg) { cfg.idStability = "permanent"; cfg.isReady = [] { return false; }; });
-    check("a catalog that is not ready gives none", c.currentPresetName().empty());
+    check("a catalog that is not ready gives none", c.relayPresetName().empty());
     c.reconfigure([](CatalogConfig& cfg) { cfg.isReady = nullptr; });
     c.setEnabled(false);
-    check("a switched-off relay gives none", c.currentPresetName().empty());
+    check("a switched-off relay gives none", c.relayPresetName().empty());
     c.setEnabled(true);
     c.reconfigure([&](CatalogConfig& cfg) { cfg.current = []() -> CurrentPreset { throw 1; }; });
-    check("a throwing current gives none and does not throw", c.currentPresetName().empty());
+    check("a throwing current gives none and does not throw", c.relayPresetName().empty());
     c.reconfigure([&](CatalogConfig& cfg) { cfg.current = nullptr; });
-    check("no current callback gives none", c.currentPresetName().empty());
+    check("no current callback gives none", c.relayPresetName().empty());
     { Handler& h = c; Catalog plain("P", "com.p"); (void)h;
-            check("the base Handler default is no name", plain.currentPresetName().empty()); }
+            check("the base Handler default is no name", plain.relayPresetName().empty()); }
 
     // 127 ASCII bytes then a 2-byte character: the character would straddle the cap and is dropped whole.
     Catalog cap("Cap", "com.cap", Access::audition);
@@ -1152,17 +1152,17 @@ static void presetName() {
     std::string capCur = "a";
     cap.current = [&] { return CurrentPreset{capCur, false, ""}; };
     cap.handleRequest(req("list"));
-    check("a name is capped on a code point boundary", cap.currentPresetName() == std::string(127, 'a'),
-            std::to_string(cap.currentPresetName().size()));
+    check("a name is capped on a code point boundary", cap.relayPresetName() == std::string(127, 'a'),
+            std::to_string(cap.relayPresetName().size()));
     capCur = "b";
-    check("a long ASCII name is capped at 128 bytes", cap.currentPresetName().size() == 128);
+    check("a long ASCII name is capped at 128 bytes", cap.relayPresetName().size() == 128);
     std::string wide;
     for (int i = 0; i < 70; ++i) wide += "\xE2\x82\xAC";   // 3-byte characters: 42 fit in 128 bytes
     cap.reconfigure([&](CatalogConfig& cfg) { cfg.records = [&] { return std::vector<std::string>{rec("w", wide)}; };
             cfg.revision = [] { return std::string("w"); }; });
     capCur = "w";
     cap.handleRequest(req("list"));
-    { const auto r = cap.currentPresetName();
+    { const auto r = cap.relayPresetName();
             check("multi-byte cap keeps whole characters", r.size() == 126 && validUtf8(r), std::to_string(r.size())); }
 
     Catalog slow("Slow", "com.slow", Access::audition);
@@ -1174,11 +1174,11 @@ static void presetName() {
     std::thread loader([&] { slow.handleRequest(req("load", "\"id\":\"b\"")); });
     std::this_thread::sleep_for(std::chrono::milliseconds(80));
     const auto t0 = Clock::now();
-    const auto during = slow.currentPresetName();
+    const auto during = slow.relayPresetName();
     check("a running load gives none at once (no waiting)", during.empty() && msSince(t0) < 100,
             std::to_string(msSince(t0)) + " ms");
     loader.join();
-    check("after the load the name is given", slow.currentPresetName() == "A");
+    check("after the load the name is given", slow.relayPresetName() == "A");
 
     Catalog busy("Busy", "com.busy", Access::audition);
     busy.records = [] { return std::vector<std::string>{rec("a", "A"), rec("b", "B")}; };
@@ -1189,7 +1189,7 @@ static void presetName() {
     std::atomic<bool> stop{false}; std::atomic<int> bad{0};
     std::vector<std::thread> ts;
     for (int t = 0; t < 3; ++t)
-        ts.emplace_back([&] { while (!stop) { const auto r = busy.currentPresetName();
+        ts.emplace_back([&] { while (!stop) { const auto r = busy.relayPresetName();
                 if (!r.empty() && r != "A" && r != "B") ++bad; } });
     ts.emplace_back([&] { for (int i = 0; !stop;
             ++i) busy.handleRequest(req("load", std::string("\"id\":\"") + (i % 2 ? "a" : "b") +

@@ -228,7 +228,7 @@ index 3759d5d..a242fd5 100644
 +            if (handler == nullptr)
 +                return;
 +
-+            const auto name = handler->currentPresetName();
++            const auto name = handler->relayPresetName();
 +            if (name.empty())
 +                return;
 +
