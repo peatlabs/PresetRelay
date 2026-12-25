@@ -9,8 +9,8 @@ The spec is a draft, version 0.2. It can still change, and nothing here is a sta
 - **Tools:** `relaycheck` tests a plugin on macOS. The scripts in `tools/` replay the test conversation, build manifests and check your copy of a helper.
 - **Host libraries:** one in Swift for Audio Units on macOS 12 and later, with a scan tool, and a single C++ header.
 - **Plugins that speak it:**
-  - My fork of [Odin 2](https://github.com/brianpeat/odin2-connector/tree/connector).
-  - My fork of [Surge XT and Surge XT Effects](https://github.com/brianpeat/surge-connector/tree/connector).
+  - My fork of [Odin 2](https://github.com/peatlabs/odin2-connector/tree/connector).
+  - My fork of [Surge XT and Surge XT Effects](https://github.com/peatlabs/surge-connector/tree/connector).
   - QEngine, my Alesis QS emulator.
   - A few small test plugins in `dev/testplugin/`.
 - **A host:** Patchdex, my patch librarian, now in beta. Its PresetRelay support is experimental and off by default. No other host reads PresetRelay yet.
@@ -26,7 +26,7 @@ Both forks are on the `connector` branch and keep their original GPL license.
 - pluginval passes on the Odin 2, Surge XT and Surge XT Effects builds.
 - I surveyed the plugins installed on my Mac. Only my own reference plugins answered, and nothing else was mistaken for one. The results are in [`dev/probe/RESULTS.md`](dev/probe/RESULTS.md).
 
-The helpers have changed since some of these plugin tests. The two forks haven't been updated to the latest versions yet.
+The two forks now use the latest helpers and pass `relaycheck` again. The loading, saving and pluginval checks above were run before that update.
 
 ## What hasn't
 
