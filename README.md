@@ -4,7 +4,9 @@ An open, optional connector to allow better communication between audio plugins 
 
 Many plugins encrypt their presets, and they have good reasons to. The side effect is that a host can't simply read the files on your hard drive to build a preset list. PresetRelay lets the plugin hand over that list itself, while the files stay encrypted.
 
-The first host to support this is [Patchdex](https://patchdex.app), my patch librarian app that works with Apple's Logic Pro and can act as a host to any instrument Audio Unit plugin. The current beta reads PresetRelay as an experimental source called "Plugin Libraries", which is off by default. Otherwise, it reads as much as it can from the user's hard drive without breaking any encryption. This limits what it can do as the user interacts with it. A plugin that uses PresetRelay would offer up preset lists and allow the host to read the list and load patches by name or ID easily, without breaking any encryption or getting access to proprietary data.
+The first host to support this is [Patchdex](https://patchdex.app), my patch librarian app that works with Apple's Logic Pro and can act as a host to any instrument Audio Unit plugin. The current beta reads PresetRelay as an experimental source called "Plugin Libraries", which is off by default. Otherwise, it reads as much as it can from the user's hard drive without breaking any encryption. This limits what it can do as the user interacts with it. A plugin that uses PresetRelay would offer up preset lists and allow the host to read the list and load patches by ID easily, without breaking any encryption or getting access to proprietary data.
+
+![A diagram of how PresetRelay works. A host sends requests through PresetRelay to the plugin, and the plugin replies with what it chooses to share. Encrypted preset files and samples stay inside the plugin.](docs/diagram.png)
 
 ## The Goal
 
